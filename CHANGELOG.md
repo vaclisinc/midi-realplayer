@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.5
 
 - Fix type declarations under `moduleResolution: "node16"` and `"nodenext"`,
   where exports were missing and the element was typed as `any` (#1).
