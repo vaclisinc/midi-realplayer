@@ -6,7 +6,7 @@ const bundle = await build({
   entryPoints: ["src/midi-realplayer.ts"], bundle: true, write: false,
   format: "esm", platform: "node", loader: { ".css": "text" },
   plugins: [{ name: "capture-player-config", setup(b) {
-    b.onResolve({ filter: /^\.\/player$/ }, () => ({ path: "player", namespace: "fake" }));
+    b.onResolve({ filter: /^\.\/player(\.ts)?$/ }, () => ({ path: "player", namespace: "fake" }));
     b.onLoad({ filter: /.*/, namespace: "fake" }, () => ({ contents: `
       export function createMidiRealPlayer(config) {
         globalThis.testConfigs.push(config);

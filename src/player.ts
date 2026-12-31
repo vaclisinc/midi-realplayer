@@ -1,11 +1,11 @@
-import { idleAudioEngines } from "./idle-audio-engines";
-import { downloadBuffer, type DownloadProgress } from "./download";
+import { idleAudioEngines } from "./idle-audio-engines.ts";
+import { downloadBuffer, type DownloadProgress } from "./download.ts";
 import {
   createFallbackWorkletCreator,
   needsWorkletFallback,
   type FallbackWorkletNode,
   type WorkletNodeCreator
-} from "./worklet-fallback";
+} from "./worklet-fallback.ts";
 import {
   Sequencer,
   WorkletSynthesizer,
@@ -17,24 +17,24 @@ import {
   getArrangementNoteRect,
   getArrangementTrackOrder,
   getPianoRollCanvasHeight
-} from "./arrangement-view";
+} from "./arrangement-view.ts";
 import {
   parseCanonicalMidi,
   type CanonicalMidiDocument,
   type CanonicalTrack
-} from "./canonical-midi";
+} from "./canonical-midi.ts";
 import {
   getInstrumentFamilyClass,
   getInstrumentFamilyColor,
   getInstrumentThumbnailIndex,
   resolveInstrumentFamily
-} from "./instrument-thumbnails";
-import { getActiveNotesAtTime } from "./note-chase";
-import { getGMProgramFamily } from "./gm-programs";
-import { ticksToMeasures, signatureAtTick } from "./musical-time";
-import { resolvePianoRollSeek } from "./piano-roll-seek";
-import { getMidiPitchRange } from "./pitch-range";
-import { buildPlaybackMidi } from "./playback-midi";
+} from "./instrument-thumbnails.ts";
+import { getActiveNotesAtTime } from "./note-chase.ts";
+import { getGMProgramFamily } from "./gm-programs.ts";
+import { ticksToMeasures, signatureAtTick } from "./musical-time.ts";
+import { resolvePianoRollSeek } from "./piano-roll-seek.ts";
+import { getMidiPitchRange } from "./pitch-range.ts";
+import { buildPlaybackMidi } from "./playback-midi.ts";
 import {
   CHOIR_AAHS_PROGRAM,
   findPresetByKey,
@@ -42,16 +42,16 @@ import {
   presetKey,
   type SoundFontPreset,
   type TrackPresetSelection
-} from "./track-preset";
-import { resolvePreset } from "./preset-resolution";
+} from "./track-preset.ts";
+import { resolvePreset } from "./preset-resolution.ts";
 import {
   centerViewWindow,
   followPlaybackView,
   panViewWindow,
   resetViewWindowToStart,
   zoomViewWindow
-} from "./view-window";
-import { MAX_TRACK_GAIN, updateTrackGain } from "./track-mixer";
+} from "./view-window.ts";
+import { MAX_TRACK_GAIN, updateTrackGain } from "./track-mixer.ts";
 import {
   getAudibleTrackIds,
   getEngineTrackIds,
@@ -60,22 +60,22 @@ import {
   isTrackAudible,
   toggleTrackMute,
   toggleTrackSolo
-} from "./track-audibility";
+} from "./track-audibility.ts";
 import {
   chooseRulerSubdivision,
   getRulerTickLength
-} from "./timeline-ruler";
+} from "./timeline-ruler.ts";
 import {
   resumeTransport,
   seekTransport
-} from "./transport-clock";
-import { PlaybackCoordinator } from "./playback-coordinator";
+} from "./transport-clock.ts";
+import { PlaybackCoordinator } from "./playback-coordinator.ts";
 import {
   computeWaveformPeaks,
   isMasterClockSettled,
   planAudioSync,
   type ClockSample
-} from "./audio-sync";
+} from "./audio-sync.ts";
 import {
   DEFAULT_ARRANGEMENT_TRACK_HEIGHT,
   DEFAULT_PIANO_ROLL_ROW_HEIGHT,
@@ -84,7 +84,7 @@ import {
   normalizeViewerState,
   type PersistedViewerState,
   type ViewerMode
-} from "./viewer-state";
+} from "./viewer-state.ts";
 
 export type SoundFontSource = {
   url: string;
