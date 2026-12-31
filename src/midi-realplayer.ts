@@ -1,14 +1,14 @@
 import playerStyles from "./player.css";
-import { downloadBuffer, type DownloadProgress } from "./download";
+import { downloadBuffer, type DownloadProgress } from "./download.ts";
 import {
   createMidiRealPlayer,
   type AudioExportWriter,
   type AudioTrackSource,
   type MidiRealPlayer,
   type SoundFontSource
-} from "./player";
+} from "./player.ts";
 
-export type { AudioTrackSource, MidiRealPlayer, SoundFontSource } from "./player";
+export type { AudioTrackSource, MidiRealPlayer, SoundFontSource } from "./player.ts";
 
 export type MountOptions = {
   /** MIDI file URL or bytes. */
